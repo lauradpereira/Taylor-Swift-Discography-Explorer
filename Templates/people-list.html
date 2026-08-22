@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Pessoas{% endblock %}
+
+{% block content %}
+    <header>
+        <h1>Pessoas (Artistas, Escritores, Produtores)</h1>
+        <p class="author">{{ people|length }} Registos</p>
+    </header>
+
+    <div class="search-bar">
+        <form action="{{ url_for('search_people') }}" method="get">
+            <input type="text" name="expr" placeholder="Pesquisar por Nome da Pessoa..." required>
+            <button type="submit">Pesquisar</button>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in people %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('view_songs_by_people', id=person.person_id) }}">
+                        {{ person.name }}
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

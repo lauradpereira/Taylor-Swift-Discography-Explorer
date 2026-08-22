@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}{{ song['song_title'] if song else 'Detalhes da Música' }}{% endblock %}
+
+{% block content %}
+
+{% if song %}
+<header>
+    <h1>{{ song['song_title'] }}</h1>
+    <p class="author">
+        {% if album %}
+            Do álbum: <a href="{{ url_for('view_songs_by_album', id=album['album_id']) }}">{{ album['album_title'] }}</a> (Faixa {{ album['album_track_number'] }})
+        {% else %}
+            *Música independente (Sem Álbum)*
+        {% endif %}
+    </p>
+</header>
+<hr>
+
+<div class="song-details">
+    <h3>Detalhes Essenciais</h3>
+    <table>
+        <tr>
+            <th>ID da Música</th>
+            <td>{{ song['song_id'] }}</td>
+        </tr>
+        <tr>
+            <th>Data de Lançamento</th>
+            <td>{{ song['song_release_date'] }}</td>
+        </tr>
+        <tr>
+            <th>Visualizações (Genius)</th>
+            <td style="font-weight: bold;">{{ "{:,d}".format(song['song_page_views'] | int).replace(',', '.') }}</td>
+        </tr>
+        <tr>
+            <th>URL</th>
+            <td><a href="{{ song['song_url'] }}" target="_blank">Aceder à página Genius</a></td>
+        </tr>
+    </table>
+</div>
+
+{% if people %}
+<div class="people-list">
+    <h3>Pessoas Envolvidas</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Função (Role)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in people %}
+            <tr>
+                <td><a href="{{ url_for('view_songs_by_people', id=person['person_id']) }}">{{ person['name'] }}</a></td>
+                <td><mark>{{ person['role'] }}</mark></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+{% if tags %}
+<div class="tags-list">
+    <h3>Tags e Géneros</h3>
+    <p>
+        {% for tag in tags %}
+            <span class="tag-label">{{ tag['tag'] }}</span>
+        {% endfor %}
+    </p>
+</div>
+{% endif %}
+
+<hr>
+
+<div class="lyrics">
+    <h2>Letra (Lyrics)</h2>
+    <blockquote style="white-space: pre-wrap;">
+        {{ song['song_lyrics'] | default("Letra não disponível.", true) }}
+    </blockquote>
+</div>
+
+{% endif %}
+
+<style>
+/* Estilo ATUALIZADO para 'The Fate of Ophelia' (Alto Contraste) */
+.tag-label {
+    display: inline-block;
+    background-color: #e0eee0; /* Verde Menta pálido */
+    color: #2b7a78; /* Verde Escuro */
+    padding: 3px 8px;
+    margin: 5px 5px 5px 0;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Lato', sans-serif;
+    border: 1px solid #79a8a6; /* Borda Verde Água Escuro */
+    text-transform: uppercase;
+}
+.song-details th {
+    width: 30%;
+    color: #ffffff; /* Texto branco */
+    text-align: left;
+    background-color: #79a8a6; /* Verde Água Escuro */
+}
+.song-details td {
+    font-style: italic;
+    color: #000000; /* Preto (Alto Contraste) */
+    background-color: #ffffff; /* Fundo Branco */
+}
+</style>
+{% endblock %}

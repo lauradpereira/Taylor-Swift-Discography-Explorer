@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Consultas SQL Avançadas{% endblock %}
+
+{% block content %}
+<h1>Perguntas SQL</h1>
+<p>Clique num título para expandir e ver a descrição, o código SQL e os resultados da consulta correspondente.</p>
+
+<div class="queries-list">
+    {% for q in queries %}
+    <div class="mb-2">
+        <button class="btn btn-theme w-100 text-start" onclick="toggleResult('q{{ loop.index }}')">
+            {{ q.title }}
+        </button>
+
+        <div id="q{{ loop.index }}" class="query-result border p-3 mt-2" style="display:none;">
+            <strong>Descrição:</strong>
+            <p>{{ q.description }}</p>
+
+            <strong>SQL (Consulta Executada):</strong>
+            <pre class="sql">{{ q.sql.strip() }}</pre>
+
+            {% if q.error %}
+                <div class="alert alert-danger">Erro ao Executar Query: {{ q.error }}</div>
+            {% else %}
+                <strong>Resultado:</strong>
+
+                {% if q.is_list %}
+                    {% if q.result %}
+                        <table class="table table-sm table-bordered mt-2">
+                            <thead>
+                                <tr>
+                                    {% for h in q.headers %}
+                                        <th>{{ h }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in q.result %}
+                                    <tr>
+                                        {% for col in q.columns %}
+                                            {% if q.link_type == 'Song' and col == q.link_col %}
+                                                <td><a href="{{ url_for('get_song', id=row[q.id_col]) }}">{{ row[col] }}</a></td>
+                                            {% elif q.link_type == 'Album' and col == q.link_col %}
+                                                <td><a href="{{ url_for('view_songs_by_album', id=row[q.id_col]) }}">{{ row[col] }}</a></td>
+                                            {% elif q.link_type == 'People' and col == q.link_col %}
+                                                <td><a href="{{ url_for('view_songs_by_people', id=row[q.id_col]) }}">{{ row[col] }}</a></td>
+                                            {% elif q.link_type == 'Multiple' and col in q.link_map %}
+                                                {% set link_info = q.link_map[col] %}
+                                                <td><a href="{{ url_for(link_info.route, id=row[link_info.id_col]) }}">{{ row[col] }}</a></td>
+                                            {% else %}
+                                                <td>
+                                                    {% if q.format_map and col in q.format_map %}
+                                                        {{ q.format_map[col](row[col]) }}
+                                                    {% else %}
+                                                        {{ row[col] }}
+                                                    {% endif %}
+                                                </td>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p>Nenhum resultado encontrado.</p>
+                    {% endif %}
+                {% else %}
+                    {% if q.result %}
+                        <table class="table table-sm table-bordered mt-2">
+                            <tbody>
+                                <tr>
+                                    {% for col in q.columns %}
+                                        <th>{{ q.headers[loop.index0] }}</th>
+                                        <td>
+                                            {% if q.format_map and col in q.format_map %}
+                                                {{ q.format_map[col](q.result[col]) }}
+                                            {% else %}
+                                                {{ q.result[col] }}
+                                            {% endif %}
+                                        </td>
+                                    {% endfor %}
+                                </tr>
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p>Nenhum resultado encontrado.</p>
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+function toggleResult(id) {
+    const el = document.getElementById(id);
+    if (el.style.display === 'none' || el.style.display === '') {
+        el.style.display = 'block';
+    } else {
+        el.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

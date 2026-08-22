@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Pesquisa de Álbuns: {{ search_expr }}{% endblock %}
+
+{% block content %}
+    <header>
+        <h1>Resultados da Pesquisa de Álbuns</h1>
+        <p class="author">
+            Termo Pesquisado: **{{ search_expr }}** ({{ albums|length }} Resultados encontrados)
+        </p>
+    </header>
+    <hr>
+
+    <div class="search-bar">
+        {# Link de volta à listagem completa ou outro formulário de pesquisa #}
+        <p><a href="{{ url_for('list_albums') }}">← Voltar à Lista Completa de Álbuns</a></p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Título do Álbum</th>
+                <th>Categoria</th>
+                <th>Total de Músicas</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for album in albums %}
+            <tr>
+                {# CORREÇÃO 1: album.Album_Id -> album.album_id #}
+                {# CORREÇÃO 2: album.Album_Title -> album.album_title #}
+                <td><a href="{{ url_for('view_songs_by_album', id=album.album_id) }}">{{ album.album_title }}</a></td>
+                
+                {# CORREÇÃO 3: album.Category -> album.category #}
+                <td>{{ album.category }}</td>
+                
+                {# CORREÇÃO 4: album.Total_Songs -> album.total_songs #}
+                <td style="text-align: center;">{{ album.total_songs }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

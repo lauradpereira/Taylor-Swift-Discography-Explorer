@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Estatísticas{% endblock %}
+
+{% block content %}
+    <h2>Estatísticas Gerais da Base de Dados</h2>
+    
+    <table border="1">
+        <tr>
+            <th>Entidade</th>
+            <th>Total</th>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('list_songs') }}">Músicas</a></td> 
+            <td>{{ stats.n_songs }}</td>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('list_albums') }}">Álbuns</a></td> 
+            <td>{{ stats.n_albums }}</td>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('list_people') }}">Pessoas (Artistas/Escritores/Produtores)</a></td> 
+            <td>{{ stats.n_people }}</td>
+        </tr>
+        </table>
+
+{% endblock %}

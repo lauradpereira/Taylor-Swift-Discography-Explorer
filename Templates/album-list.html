@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Álbuns{% endblock %}
+
+{% block content %}
+    <header>
+        <h1>Catálogo de Álbuns ({{ albums|length }} Registos)</h1>
+    </header>
+
+    {# ADIÇÃO: Formulário de pesquisa para a listagem principal #}
+    <div class="search-bar">
+        <form action="{{ url_for('search_album') }}" method="get">
+            <input type="text" name="expr" placeholder="Pesquisar por Título do Álbum..." required>
+            <button type="submit">Pesquisar</button>
+        </form>
+    </div>
+    
+    <hr>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Título do Álbum</th>
+                <th>Categoria</th>
+                <th>Total de Músicas</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for album in albums %}
+            <tr>
+                <td>
+                    {# CORREÇÃO 1 & 2: Ajustado ID e Título para snake_case #}
+                    <a href="{{ url_for('view_songs_by_album', id=album.album_id) }}">{{ album.album_title }}</a>
+                </td>
+                
+                {# CORREÇÃO 3: Ajustada Categoria para snake_case #}
+                <td>{{ album.category }}</td>
+                
+                {# CORREÇÃO 4: Ajustado Total de Músicas para snake_case #}
+                <td style="text-align: center;">{{ album.total_songs }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,270 @@
+/*
+ * TEMA: OPHELIA / FOLCLORE ETÉREO (V3: Fundo total Verde Água)
+ * Objetivo: Fundo Verde Água em toda a janela do navegador.
+ */
+
+/* Importar fontes: Oswald para títulos, Lato para corpo */
+/* CORREÇÃO 1: Endereço do Google Fonts corrigido para 'googleapis.com' */
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;700&display=swap');
+
+html {
+    font-size: 100%;
+    overflow-y: scroll;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    /* ⬅️ MUDANÇA: Aplica o fundo Verde Água a toda a janela */
+    background-color: #a0dedc; /* Verde Água Claro */
+}
+
+body {
+    color: #000000; /* Texto principal preto para contraste */
+    font-family: 'Lato', Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    padding: 2.5em;
+    margin: 3em auto; /* Margem superior e inferior para flutuar no fundo */
+    max-width: 48em;
+    /* ⬅️ MUDANÇA: O bloco de conteúdo (corpo) volta a ser branco para se destacar */
+    background: #ffffff;
+    border: 1px solid #79a8a6;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 10px; /* Adiciona um toque suave ao container */
+}
+
+/* --- Links (Laranja e Verde Escuro) --- */
+
+a {
+    color: #ff7f33; /* Laranja Médio para links */
+    text-decoration: none;
+    border-bottom: 1px dashed #ff7f33;
+    transition: all 0.2s ease;
+}
+
+a:visited {
+    color: #cc662b; /* Laranja escuro */
+}
+
+a:hover {
+    color: #2b7a78; /* Verde Escuro da Folhagem */
+    /* CORREÇÃO 4: Alinhado text-shadow com a cor laranja principal */
+    text-shadow: 0 0 5px rgba(255, 127, 51, 0.3); 
+    border-bottom: 1px solid #2b7a78;
+}
+
+a:active {
+    color: #e65c00;
+}
+
+a:focus {
+    outline: thin dotted;
+}
+
+/* --- Seleção de Texto --- */
+
+*::-moz-selection {
+    background: #ffc38a; /* Laranja Suave */
+    color: #000000;
+}
+
+*::selection {
+    background: #ffc38a;
+    color: #000000;
+}
+
+p {
+    margin: 1em 0;
+}
+
+img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #79a8a6;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* --- Títulos (Verde Escuro) --- */
+
+h1, h2, h3, h4, h5, h6 {
+    color: #2b7a78; 
+    line-height: 125%;
+    margin-top: 2.5em;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+h1 {
+    font-size: 3em;
+    border-bottom: 3px solid #ff914d; /* Laranja Vívido */
+    padding-bottom: 0.3em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+h2 { font-size: 2.2em; }
+h3 { font-size: 1.6em; color: #5aa4a2; }
+h4 { font-size: 1.3em; color: #5aa4a2; }
+h5 { font-size: 1.1em; }
+h6 { font-size: 1em; color: #3b8d8b; }
+
+/* --- Citações (Papiro / Pergaminho) --- */
+
+blockquote {
+    color: #404040; 
+    margin: 2.5em 0;
+    padding-left: 2em;
+    border-left: 6px solid #ff914d; /* Barra Laranja (Ocaso) */
+    background-color: #fcfcfc; 
+    padding: 1.5em;
+    font-style: italic;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+hr {
+    display: block;
+    height: 1px;
+    border: 0;
+    border-top: 1px dotted #ff914d; 
+    margin: 3em 0;
+    padding: 0;
+}
+
+/* --- Código (Tons de Terra) --- */
+
+pre, code, kbd, samp {
+    color: #964b00; 
+    font-family: monospace, monospace;
+    font-size: 0.95em;
+    background-color: #e0eee0; 
+    border-radius: 4px;
+}
+
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 15px;
+    border: 1px solid #c0c0c0;
+    border-left: 3px solid #ff7f33; 
+}
+
+b, strong {
+    font-weight: bold;
+    color: #2b7a78; 
+}
+
+mark {
+    background: #ffc38a; 
+    color: #000000; 
+    font-style: italic;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 2px;
+}
+
+/* --- Listas e Tabelas --- */
+
+table {
+    margin-bottom: 2.5em;
+    border: 1px solid #79a8a6;
+    border-spacing: 0;
+    border-collapse: collapse;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th {
+    padding: .8em 1.2em;
+    background-color: #79a8a6; 
+    color: #ffffff; 
+    border: none;
+    border-bottom: 2px solid #5aa4a2;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+}
+
+table td {
+    padding: .6em 1.2em;
+    border-top: 1px solid #c0c0c0;
+    border-left: 1px solid #c0c0c0;
+    vertical-align: top;
+    /* CORREÇÃO 3: Usar um preto muito escuro (#1a1a1a) em vez de preto puro (#000000) para suavizar */
+    color: #1a1a1a; 
+    background-color: #ffffff; 
+}
+
+table tr:nth-child(even) td {
+    background-color: #f0f0f0; 
+}
+
+table tr:hover td {
+    background-color: #e0eee0; 
+}
+
+.author {
+    font-size: 1.4em;
+    text-align: center;
+    color: #5aa4a2;
+    font-family: 'Oswald', sans-serif;
+    margin-top: 1em;
+}
+
+/* --- Estilos de Botão do Tema --- */
+
+.btn-theme {
+    background-color: #a0dedc; /* verde-água do tema */
+    color: #1f4f4f; /* texto verde escuro */
+    border: 2px solid #79a8a6; /* borda suave */
+    border-radius: 12px; /* cantos arredondados */
+    padding: 0.8em 1.2em; /* altura e espaçamento interno */
+    width: 100%; /* largura total do container */
+    text-align: left; /* leve alinhamento à esquerda */
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.4; /* para centralizar verticalmente o texto */
+    transition: all 0.2s ease;
+    box-sizing: border-box; /* inclui a borda no width */
+    margin-bottom: 1em; /* espaço entre os botões */
+}
+
+.btn-theme:hover {
+    background-color: #79a8a6; /* tom mais escuro ao passar o mouse */
+    color: #ffffff; /* texto branco ao hover */
+    border-color: #2b7a78;
+}
+
+.btn-theme:active {
+    background-color: #5aa4a2; /* tom ainda mais escuro ao clicar */
+    color: #ffffff;
+}
+
+.btn-theme:focus {
+    box-shadow: 0 0 0 0.2rem rgba(43, 122, 120, 0.5);
+    outline: none;
+}
+
+nav {
+    text-align: center; /* Centraliza a navegação dentro do container <body> */
+    margin-bottom: 2em; /* Espaço por baixo da navegação */
+    padding-bottom: 0.5em; /* Espaço interno por baixo da nav */
+    border-bottom: 1px dotted #79a8a6; /* Separador visual */
+}
+
+nav a {
+    /* Define o link como um bloco inline para poder aplicar margin/padding */
+    display: inline-block; 
+    
+    /* ADICIONAR ESPAÇO ENTRE OS BOTÕES/LINKS */
+    padding: 0 15px; /* Adiciona 15px de espaço em branco à esquerda e à direita de cada link */
+    
+    /* Remove a borda pontilhada original dos links para não quebrar o layout */
+    border-bottom: none; 
+    text-decoration: none; 
+}
+
+nav a:hover {
+    /* Mantenha o estilo hover limpo para links de navegação */
+    border-bottom: none; 
+    text-shadow: none; 
+}

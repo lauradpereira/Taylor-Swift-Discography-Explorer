@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Pesquisa de Músicas {{ search_expr }}{% endblock %}
+
+{% block content %}
+    <header>
+        <h1>Resultados da Pesquisa de Músicas</h1>
+        <p class="author">
+            Termo Pesquisado: <strong>{{ search_expr }}</strong>
+            ({{ songs|length }} Resultado{% if songs|length != 1 %}s{% endif %} encontrado{% if songs|length != 1 %}s{% endif %})
+        </p>
+    </header>
+    <hr>
+
+    <div class="search-bar">
+        <p><a href="{{ url_for('list_songs') }}">← Voltar à Lista Completa de Músicas</a></p>
+    </div>
+
+    {% if songs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome da Música</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for song in songs %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('get_song', id=song.song_id) }}">{{ song.song_title }}</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <blockquote class="empty-state">
+            Não foram encontradas músicas com o termo "{{ search_expr }}".
+        </blockquote>
+    {% endif %}
+
+{% endblock %}

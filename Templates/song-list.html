@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Listagem de Músicas{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Listagem de Músicas (Songs)</h1>
+</header>
+
+<div class="search-bar">
+    <form action="{{ url_for('search_song') }}" method="get">
+        <input type="text" name="expr" placeholder="Pesquisar por Título da Música..." required>
+        <button type="submit">Pesquisar</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Data de Lançamento</th>
+            <th>Visualizações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for song in songs %}
+        <tr>
+            <td>
+                <a href="{{ url_for('get_song', id=song['song_id']) }}">{{ song['song_title'] }}</a>
+            </td>
+            <td>{{ song['song_release_date'] }}</td>
+            
+            <td style="text-align: right;">{{ "{:,d}".format(song['song_page_views'] | int).replace(',', '.') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

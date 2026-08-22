@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ person.name }}{% endblock %}
+
+{% block content %}
+    <header>
+        <h1>{{ person.name }}</h1>
+    </header>
+    <hr>
+
+    <h3>Músicas Envolvidas</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Função (Role)</th>
+                <th>Título da Música</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for song in songs %}
+            <tr>
+                <td><mark>{{ song.role }}</mark></td>
+                <td><a href="{{ url_for('get_song', id=song.song_id) }}">{{ song.song_title }}</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if not songs %}
+        <blockquote class="empty-state">
+            Esta pessoa não está associada a nenhuma música na base de dados.
+        </blockquote>
+    {% endif %}
+
+    <style>
+        table mark {
+            background: #ffc38a;
+            color: #000000;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+    </style>
+{% endblock %}
